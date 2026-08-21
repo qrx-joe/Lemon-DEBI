@@ -1,0 +1,7 @@
+# macOS metadata junk
+.DS_Store
+**/__MACOSX/
+**/._*
+
+# Large source-zip backups (already extracted into assets/, exceed GitHub 100MB limit)
+backups/source-zips/
