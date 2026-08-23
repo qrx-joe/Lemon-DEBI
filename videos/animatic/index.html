@@ -20,12 +20,26 @@
       .prod-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
       .prod-wrap img.product { height: 82%; object-fit: contain;
         filter: drop-shadow(0 30px 60px rgba(120, 90, 0, 0.35)); }
-      .super { position: absolute; left: 0; right: 0; bottom: 120px; display: flex; justify-content: center; }
+      /* Lower-third caption with soft scrim for legibility over any footage */
+      .super { position: absolute; left: 0; right: 0; bottom: 132px;
+        display: flex; flex-direction: column; align-items: center; }
+      .super.center::before { content: ""; position: absolute; left: 50%; top: -40px;
+        transform: translateX(-50%); width: 960px; height: 280px;
+        background: radial-gradient(ellipse at center, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.34) 48%, rgba(0,0,0,0) 74%);
+        pointer-events: none; z-index: -1; }
       .super.center { bottom: auto; top: 50%; transform: translateY(-50%); }
-      .super .txt { font-size: 96px; font-weight: 800; color: #1a1a1a; letter-spacing: 2px;
-        text-shadow: 0 2px 24px rgba(255, 255, 255, 0.55); }
-      .logo-wrap { position: absolute; left: 0; right: 0; bottom: 200px; display: flex; justify-content: center; }
-      .logo-wrap img { height: 150px; object-fit: contain; }
+      .super .accent { width: 64px; height: 5px; border-radius: 3px;
+        background: linear-gradient(90deg, #ffd21a, #ffb300); margin-bottom: 20px;
+        box-shadow: 0 0 18px rgba(255, 200, 20, 0.6); }
+      .super .txt { font-size: 76px; font-weight: 600; color: #ffffff; letter-spacing: 6px;
+        padding: 18px 56px; border-radius: 14px;
+        background: rgba(20, 20, 20, 0.55);
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); }
+      .super.center .txt { font-size: 92px; font-weight: 700; letter-spacing: 8px;
+        padding: 0 8px; background: transparent; }
+      .logo-wrap { position: absolute; left: 0; right: 0; bottom: 210px; display: flex; justify-content: center; }
+      .logo-wrap img { height: 140px; object-fit: contain;
+        filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.35)); }
     </style>
   </head>
   <body>
@@ -103,7 +117,7 @@
           sup.setAttribute("data-start", String(s.start + 0.5));
           sup.setAttribute("data-duration", String(s.dur - 0.8));
           sup.setAttribute("data-track-index", "6");
-          sup.innerHTML = '<div class="txt" id="txt-' + s.id + '">' + s.sup + "</div>";
+          sup.innerHTML = '<div class="accent"></div><div class="txt" id="txt-' + s.id + '">' + s.sup + "</div>";
           root.appendChild(sup);
         }
       }
