@@ -75,14 +75,18 @@
           kb.appendChild(img);
           clip.appendChild(kb);
         } else {
-          // video fills its slot: playback-rate = clip length / slot length
-          const rate = (CLIP / (s.dur + OVERLAP)).toFixed(4);
+          // video carries its OWN timing so HyperFrames seeks its playback to the slot.
+          // playback-rate = clip length / slot length so 5.04s clip fills the slot.
+          const slot = s.dur + OVERLAP;
+          const rate = (CLIP / slot).toFixed(4);
           const vid = document.createElement("video");
           vid.className = "frame";
           vid.id = "vid-" + s.id;
           vid.src = "assets/clips/" + s.id + ".mp4";
           vid.muted = true;
           vid.setAttribute("playsinline", "");
+          vid.setAttribute("data-start", String(s.start));
+          vid.setAttribute("data-duration", String(slot));
           vid.setAttribute("data-playback-rate", rate);
           const kb = document.createElement("div");
           kb.className = "kb";
