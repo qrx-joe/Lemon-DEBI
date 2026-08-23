@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-cn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《生爽发生》关键帧候选评审</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, "Segoe UI", sans-serif; margin: 0; padding: 24px; background: #faf9f4; color: #1a1a1a; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: #666; font-size: 13px; margin: 0 0 24px; }
+  .shot { margin: 0 0 32px; border-top: 2px solid #e6c200; padding-top: 12px; }
+  .shot h2 { font-size: 16px; margin: 0 0 2px; }
+  .shot .purpose { color: #555; font-size: 13px; margin: 0 0 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; }
+  .cand { width: 360px; }
+  .cand img { width: 360px; height: 202px; object-fit: cover; border-radius: 6px; border: 3px solid transparent; display: block; background: #eee; }
+  .cand.pick img { border-color: #1a8f3c; }
+  .cand .name { font-size: 12px; margin-top: 4px; font-family: monospace; }
+  .cand .note { font-size: 11px; color: #b26a00; }
+  .hint { position: sticky; top: 0; background: #fffbe6; border: 1px solid #e6c200; padding: 8px 12px; border-radius: 6px; font-size: 13px; margin-bottom: 20px; }
+</style>
+</head>
+<body>
+<h1>《生爽发生》关键帧候选评审</h1>
+<p class="sub">仅用于本次比赛评审。点击任意候选可高亮为「选中」（仅本地标记，不写文件）。挑好后把每镜选择告诉我即可。</p>
+<div class="hint">用法：逐镜横向对比 → 心里定下每镜要哪一版（例如 S01→v003）→ 回聊天告诉我。S10/S11 无 AI 候选，走 HyperFrames 用官方产品 PNG 合成。</div>
+<div id="shots"></div>
+<script>
+const shots = [
+  { id: "S01", purpose: "HOOK：柠檬裂开，皮油/汁液爆向镜头（v001 为 3:2 早期验证版，其余为 16:9）", cands: ["S01_v001.png","S01_v002.png","S01_v003.png","S01_v004.png"], notes: {"S01_v001.png":"3:2 早期版"} },
+  { id: "S02", purpose: "微距「生」：表皮、油胞、果肉纤维、皮油雾（文字后期叠加）", cands: ["S02_v001.png","S02_v002.png","S02_v003.png"] },
+  { id: "S03", purpose: "整果 / 鲜食级好果：透明玻璃机械，干净通透，不做科幻工厂", cands: ["S03_v001.png","S03_v002.png","S03_v003.png"] },
+  { id: "S04", purpose: "12H 时效：极简空间 + 透明管道液流（数字为后期符号，图中无数字）", cands: ["S04_v001.png","S04_v002.png","S04_v003.png"] },
+  { id: "S05", purpose: "Hero #1 整果冷榨：受压出汁峰值，液体物理真实", cands: ["S05_v001.png","S05_v002.png","S05_v003.png"] },
+  { id: "S06", purpose: "冷感：起雾、薄冰，液体仍鲜亮（无 Super）", cands: ["S06_v001.png","S06_v002.png","S06_v003.png"] },
+  { id: "S07", purpose: "Hero #2 生爽冒泡：气泡世界成形，通透自然", cands: ["S07_v001.png","S07_v002.png","S07_v003.png"] },
+  { id: "S08", purpose: "液体建筑：抽象透明结构，不做城堡/人物", cands: ["S08_v001.png","S08_v002.png","S08_v003.png"] },
+  { id: "S09", purpose: "Reveal 环境：元素向中央聚集，中央留空供后期合成产品", cands: ["S09_v001.png","S09_v002.png","S09_v003.png"] },
+];
+const root = document.getElementById("shots");
+for (const s of shots) {
+  const sec = document.createElement("div");
+  sec.className = "shot";
+  sec.innerHTML = `<h2>${s.id}</h2><p class="purpose">${s.purpose}</p>`;
+  const row = document.createElement("div");
+  row.className = "row";
+  for (const c of s.cands) {
+    const div = document.createElement("div");
+    div.className = "cand";
+    const note = (s.notes && s.notes[c]) ? `<div class="note">${s.notes[c]}</div>` : "";
+    div.innerHTML = `<img src="${c}" loading="lazy" alt="${c}"><div class="name">${c}</div>${note}`;
+    div.querySelector("img").addEventListener("click", () => div.classList.toggle("pick"));
+    row.appendChild(div);
+  }
+  sec.appendChild(row);
+  root.appendChild(sec);
+}
+</script>
+</body>
+</html>
