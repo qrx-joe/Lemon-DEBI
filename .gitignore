@@ -5,3 +5,22 @@
 
 # Large source-zip backups (already extracted into assets/, exceed GitHub 100MB limit)
 backups/source-zips/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Archived system metadata
+archive/macos-metadata/
+
+# Generated media and delivery outputs (keep directory placeholders)
+generations/*
+!generations/.gitkeep
+roughcuts/*
+!roughcuts/.gitkeep
+final/*
+!final/.gitkeep
+
+# Temporary files
+*.tmp
