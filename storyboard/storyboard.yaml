@@ -5,10 +5,11 @@
 # approval.status 初始为 pending，用户复核后才可改为 approved。
 
 approval:
-  status: pending
+  status: approved
   scope: competition-review-only
-  reviewed_by: null
-  note: "用户复核 11 镜结构、时长与 Super 后方可改为 approved。"
+  reviewed_by: user
+  reviewed_date: "2026-08-23"
+  note: "用户已复核 11 镜结构、58 秒时长与 Super 用语并批准（仅限比赛评审）。"
 
 meta:
   project: "LEMON REPUBLIC / 生爽发生"
