@@ -1,5 +1,7 @@
 # Rendered outputs and verification artifacts — regenerable, kept out of Git.
-animatic_v*.mp4
-render.log
+*.mp4
+render*.log
 snapshots/
 node_modules/
+# But DO track the source input clips (Seedance motion) staged under assets/clips.
+!assets/clips/*.mp4

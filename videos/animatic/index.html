@@ -5,8 +5,6 @@
     <meta name="viewport" content="width=1920, height=1080" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
     <style>
-      /* CJK fonts via local() — present on Windows (local preview/render).
-         For headless/cloud render, bundle a .woff2 instead (see handoff note). */
       @font-face { font-family: "Microsoft YaHei"; src: local("Microsoft YaHei"), local("微软雅黑"); }
       @font-face { font-family: "Noto Sans SC"; src: local("Noto Sans SC"); }
       @font-face { font-family: "PingFang SC"; src: local("PingFang SC"); }
@@ -15,8 +13,8 @@
       body { font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Inter", sans-serif; }
       #root { position: relative; width: 1920px; height: 1080px; }
       .scene { position: absolute; inset: 0; overflow: hidden; }
-      .scene .kb { position: absolute; inset: 0; will-change: transform, opacity; }
-      .scene img.frame { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .scene .kb { position: absolute; inset: 0; will-change: opacity; }
+      .scene video.frame { width: 100%; height: 100%; object-fit: cover; display: block; }
       .prod-bg { position: absolute; inset: 0;
         background: radial-gradient(circle at 50% 45%, #fff7cc 0%, #ffe14d 46%, #ffcf1a 100%); }
       .prod-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
@@ -34,48 +32,66 @@
     <div id="root" data-composition-id="main" data-start="0" data-duration="58"
          data-width="1920" data-height="1080"></div>
     <script>
-      const OVERLAP = 0.6;
+      const CLIP = 5.041667; // seedance clip length
       const shots = [
-        { id: "S01", start: 0,  dur: 4, img: "assets/keyframes/S01.png", kb: "in" },
-        { id: "S02", start: 4,  dur: 5, img: "assets/keyframes/S02.png", kb: "out", sup: "生。" },
-        { id: "S03", start: 9,  dur: 5, img: "assets/keyframes/S03.png", kb: "in",  sup: "鲜食级好果" },
-        { id: "S04", start: 14, dur: 5, img: "assets/keyframes/S04.png", kb: "out", sup: "12H 鲜榨" },
-        { id: "S05", start: 19, dur: 6, img: "assets/keyframes/S05.png", kb: "in",  sup: "整果冷榨" },
-        { id: "S06", start: 25, dur: 5, img: "assets/keyframes/S06.png", kb: "out" },
-        { id: "S07", start: 30, dur: 6, img: "assets/keyframes/S07.png", kb: "in",  sup: "生爽冒泡" },
-        { id: "S08", start: 36, dur: 6, img: "assets/keyframes/S08.png", kb: "out" },
-        { id: "S09", start: 42, dur: 5, img: "assets/keyframes/S09.png", kb: "in",  sup: "云雾柠檬" },
+        { id: "S01", start: 0,  dur: 4 },
+        { id: "S02", start: 4,  dur: 5, sup: "生。" },
+        { id: "S03", start: 9,  dur: 5, sup: "鲜食级好果" },
+        { id: "S04", start: 14, dur: 5, sup: "12H 鲜榨" },
+        { id: "S05", start: 19, dur: 6, sup: "整果冷榨" },
+        { id: "S06", start: 25, dur: 5 },
+        { id: "S07", start: 30, dur: 6, sup: "生爽冒泡" },
+        { id: "S08", start: 36, dur: 6, still: true },
+        { id: "S09", start: 42, dur: 5, sup: "云雾柠檬", still: true },
         { id: "S10", start: 47, dur: 5, type: "product" },
         { id: "S11", start: 52, dur: 6, type: "packshot" },
       ];
       const root = document.getElementById("root");
-      // Build DOM synchronously at page init (deterministic).
+      const OVERLAP = 0.5;
       for (const s of shots) {
-        // clip extends by OVERLAP into the next shot for crossfade (except last)
         const isLast = s.id === "S11";
-        const clipDur = isLast ? s.dur : s.dur + OVERLAP;
         const clip = document.createElement("div");
         clip.className = "scene clip";
         clip.id = s.id;
         clip.setAttribute("data-start", String(s.start));
-        clip.setAttribute("data-duration", String(clipDur));
+        clip.setAttribute("data-duration", String(isLast ? s.dur : s.dur + OVERLAP));
         clip.setAttribute("data-track-index", String(s.type ? 1 : (shots.indexOf(s) % 2) + 1));
 
-        if (s.type === "product" || s.type === "packshot") {
+        if (s.type) {
           clip.innerHTML =
             '<div class="kb" id="kb-' + s.id + '">' +
             '<div class="prod-bg"></div>' +
             '<div class="prod-wrap"><img class="product" src="assets/product/product.png" alt=""></div>' +
             "</div>";
+        } else if (s.still) {
+          // no motion clip yet (out of credits) — still keyframe with Ken Burns
+          const img = document.createElement("img");
+          img.className = "frame";
+          img.id = "img-" + s.id;
+          img.src = "assets/keyframes/" + s.id + ".png";
+          const kb = document.createElement("div");
+          kb.className = "kb";
+          kb.id = "kb-" + s.id;
+          kb.appendChild(img);
+          clip.appendChild(kb);
         } else {
-          clip.innerHTML =
-            '<div class="kb" id="kb-' + s.id + '">' +
-            '<img class="frame" id="img-' + s.id + '" src="' + s.img + '" alt="">' +
-            "</div>";
+          // video fills its slot: playback-rate = clip length / slot length
+          const rate = (CLIP / (s.dur + OVERLAP)).toFixed(4);
+          const vid = document.createElement("video");
+          vid.className = "frame";
+          vid.id = "vid-" + s.id;
+          vid.src = "assets/clips/" + s.id + ".mp4";
+          vid.muted = true;
+          vid.setAttribute("playsinline", "");
+          vid.setAttribute("data-playback-rate", rate);
+          const kb = document.createElement("div");
+          kb.className = "kb";
+          kb.id = "kb-" + s.id;
+          kb.appendChild(vid);
+          clip.appendChild(kb);
         }
         root.appendChild(clip);
 
-        // Super caption (its own clip on a higher track)
         if (s.sup) {
           const sup = document.createElement("div");
           sup.className = "super clip";
@@ -88,7 +104,7 @@
         }
       }
 
-      // S11 packshot: sequential supers + logo (own clips)
+      // S11 packshot supers + logo
       const packSupers = [
         { t: 52.4, d: 2.0, txt: "新一代果汁气泡" },
         { t: 54.4, d: 2.0, txt: "生爽发生" },
@@ -96,7 +112,6 @@
       packSupers.forEach((p, i) => {
         const el = document.createElement("div");
         el.className = "super center clip";
-        el.id = "packsup-" + i;
         el.setAttribute("data-start", String(p.t));
         el.setAttribute("data-duration", String(p.d));
         el.setAttribute("data-track-index", "6");
@@ -105,7 +120,6 @@
       });
       const logoClip = document.createElement("div");
       logoClip.className = "logo-wrap clip";
-      logoClip.id = "packlogo";
       logoClip.setAttribute("data-start", "56.2");
       logoClip.setAttribute("data-duration", "1.8");
       logoClip.setAttribute("data-track-index", "7");
@@ -118,24 +132,18 @@
       shots.forEach((s) => {
         const kb = "#kb-" + s.id;
         const isLast = s.id === "S11";
-        // Crossfade: fade wrapper in over OVERLAP, fade out over OVERLAP at the seam.
         tl.fromTo(kb, { opacity: 0 }, { opacity: 1, duration: OVERLAP, ease: "power1.inOut" }, s.start);
         if (!isLast) {
           tl.to(kb, { opacity: 0, duration: OVERLAP, ease: "power1.inOut" }, s.start + s.dur);
         }
-        // Ken Burns on image scenes: slow zoom on the img element (separate from wrapper opacity).
-        if (!s.type) {
-          const img = "#img-" + s.id;
-          const from = s.kb === "in" ? 1.0 : 1.12;
-          const to = s.kb === "in" ? 1.12 : 1.0;
-          tl.fromTo(img, { scale: from }, { scale: to, duration: s.dur + OVERLAP, ease: "none" }, s.start);
-        }
-        // Product scenes: gentle push-in on the product.
-        if (s.type === "product" || s.type === "packshot") {
+        if (s.type) {
           const prod = kb + " .product";
           tl.fromTo(prod, { scale: 1.0, y: 0 }, { scale: 1.05, y: -12, duration: s.dur + (isLast ? 0 : OVERLAP), ease: "sine.inOut" }, s.start);
         }
-        // Super fade+rise
+        if (s.still) {
+          const img = "#img-" + s.id;
+          tl.fromTo(img, { scale: 1.0 }, { scale: 1.12, duration: s.dur + OVERLAP, ease: "none" }, s.start);
+        }
         if (s.sup) {
           const txt = "#txt-" + s.id;
           tl.fromTo(txt, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, s.start + 0.5);
@@ -143,14 +151,12 @@
         }
       });
 
-      // Packshot supers
       [0, 1].forEach((i) => {
         const p = [{ t: 52.4, d: 2.0 }, { t: 54.4, d: 2.0 }][i];
         const txt = "#packtxt-" + i;
         tl.fromTo(txt, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out" }, p.t);
         tl.to(txt, { opacity: 0, duration: 0.35, ease: "power1.in" }, p.t + p.d - 0.35);
       });
-      // Logo
       tl.fromTo("#logo-img", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 56.2);
 
       window.__timelines["main"] = tl;
