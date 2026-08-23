@@ -105,6 +105,105 @@ palette, high saturation, premium product advertising
 
 ---
 
+## S02 — 微距「生」
+
+- 追溯：storyboard S02（超级微距：柠檬表皮、油胞、果肉纤维、皮油雾、透明汁液；Macro push-in；高 key 通透）。
+- 关键帧目标：极微距真实质感构图，作 image_to_video 首帧；文字「生。」后期叠加，不由模型生成。
+
+正向提示词：
+
+```text
+Extreme super-macro of fresh lemon skin, oil glands, pulp fibers,
+a fine mist of citrus peel oil and transparent juice, macro push-in framing,
+bright high-key studio lighting, realistic citrus peel oil and pulp texture,
+clean lemon-yellow palette, high saturation, transparent and translucent,
+premium commercial beverage photography
+```
+
+负向约束：见 color-reference 第 4 节。
+
+---
+
+## S03 — 整果 / 鲜食级好果
+
+- 追溯：storyboard S03（完整柠檬在透明玻璃机械结构中运动，干净通透，不做科幻工厂；缓慢跟随；高 key）。
+- 关键帧目标：干净通透的高级工业设计感构图。
+
+正向提示词：
+
+```text
+One whole fresh lemon moving inside a clean transparent glass mechanism,
+high-end industrial design feel, bright airy background, slow following framing,
+bright high-key studio lighting, realistic fruit texture, clean lemon-yellow
+palette, high saturation, transparent and translucent, premium product advertising
+```
+
+负向约束：见 color-reference 第 4 节；额外强调 no sci-fi factory、no metal machinery。
+
+---
+
+## S04 — 12H 时效（数字为后期符号）
+
+- 追溯：storyboard S04（极简数字空间，液体高速穿过透明管道；数字为视觉符号，不做真实倒计时；高 key 极简）。
+- 关键帧目标：极简空间 + 透明管道液流构图。**数字「12H」为后期 Motion Graphics，不由模型生成。**
+
+正向提示词：
+
+```text
+A minimal bright space with transparent tubes, lemon-yellow liquid rushing
+through the tubes at high speed, clean high-key lighting, natural fluid dynamics,
+clean lemon-yellow palette, high saturation, transparent and translucent,
+premium product advertising
+```
+
+负向约束：见 color-reference 第 4 节；**强制** no text、no numbers、no clock、no countdown。
+
+---
+
+## S06 — 冷感（低温以画面表达，不打文字）
+
+- 追溯：storyboard S06（黄色液体穿过透明玻璃空间，温度骤降，玻璃起雾，薄冰沿边缘形成，液体仍鲜亮；缓慢环绕；高 key + 冷调点缀）。
+- 关键帧目标：冷雾/起雾/薄冰构图，液体保持鲜亮。**S06 无 Super。**
+
+正向提示词：
+
+```text
+Lemon-yellow liquid flowing through a transparent glass space as temperature
+drops, glass fogging up, thin ice forming along the edges while the liquid
+stays bright and fresh, slow orbiting framing, bright high-key lighting with a
+cool accent, realistic ice and condensation, clean lemon-yellow palette,
+transparent and translucent, premium product advertising
+```
+
+负向约束：见 color-reference 第 4 节；不整体压暗，液体保持鲜亮。
+
+---
+
+## S08 — 液体建筑（抽象，不做城堡/人物）
+
+- 追溯：storyboard S08（果汁、水、气泡、柠檬片形成抽象透明结构，高级、抽象；Orbit / Arc motion；高 key）。
+- 关键帧目标：由液体构成的抽象透明结构构图。
+
+正向提示词：
+
+```text
+Juice, water, bubbles and lemon slices forming an abstract transparent
+architectural structure, elegant and abstract, orbiting arc framing,
+bright high-key lighting, transparent bubbles and realistic fluid dynamics,
+clean lemon-yellow palette, high saturation, premium product advertising
+```
+
+负向约束：见 color-reference 第 4 节；**强制** no people、no literal castle、no building facade。
+
+---
+
+## S10 / S11 — 不走 Seedream，交给 HyperFrames 合成
+
+- S10（开瓶）、S11（Packshot）按 `brand.md` 包装规则：产品与 Logo 使用官方素材，**不让图像模型生成或重绘包装/Logo/文字**。
+- 这两镜的「静态帧」在 HyperFrames Composition 中用官方产品 PNG（`assets/product/cloudy-series/lemon/云雾柠檬470mL.png`）+ 背景/阴影/冷凝水/气泡/Logo/Super 合成，不属于本文件的 Seedream 生成范围。
+
+---
+
 ## 生成前检查清单（执行时逐条确认）
 
 - [ ] 提示词与对应镜头 storyboard 的 visual/camera/lighting 一致。
