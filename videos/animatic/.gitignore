@@ -1,0 +1,5 @@
+# Rendered outputs and verification artifacts — regenerable, kept out of Git.
+animatic_v*.mp4
+render.log
+snapshots/
+node_modules/
