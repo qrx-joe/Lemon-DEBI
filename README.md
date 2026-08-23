@@ -1,6 +1,6 @@
 # Lemon-Debi
 
-柠檬共和国 AI 商业广告项目前期资料库。当前阶段包含比赛 Brief、品牌资料、创意方案、官方产品素材与历史视觉参考，尚未建立可运行的视频生产工程。
+柠檬共和国 AI 商业广告项目。当前已锁定比赛评审范围、主推 SKU、指定包装和广告语言，并建立第一阶段生产目录；尚未创建 storyboard、Animatic 或视频生成代码。
 
 ## 快速入口
 
@@ -13,10 +13,19 @@
 ## 目录职责
 
 ```text
-docs/       Brief、品牌参考、当前方案与历史方案
-assets/     可直接用于制作的 Logo、产品图与历史视觉参考
-backups/    原始压缩包备份
-archive/    不参与制作、但暂时保留的系统元数据
+docs/                 Brief、品牌参考、当前方案与历史方案
+production/           审批、品牌约束、创意与制作复核记录
+storyboard/shots/      结构化分镜及镜头补充资料
+prompts/               按镜头和版本保存的生成 Prompt
+keyframes/             Moodboard、候选关键帧与批准静态帧
+generations/           原始生成媒体；内容默认不纳入 Git
+selected/              入选镜头及其选择关系
+assets/                Logo、产品图、历史视觉与授权音频
+roughcuts/             Animatic 和粗剪输出；内容默认不纳入 Git
+final/                 最终输出与交付包；内容默认不纳入 Git
+tests/                 storyboard 与后续生产工具测试
+backups/               原始压缩包备份
+archive/               不参与制作、但暂时保留的系统元数据
 ```
 
 ## 事实源优先级
@@ -29,4 +38,8 @@ archive/    不参与制作、但暂时保留的系统元数据
 
 ## 当前状态
 
-下一阶段应先锁定主推 SKU、画幅、时长和文案合规性，再建立 `storyboard.yaml`、静态 Animatic 与真实 Packshot。不要把方案文档描述当作已经运行成功的工程能力。
+G0 已在“仅用于比赛评审”的范围内通过：主推云雾柠檬 470mL，使用仓库黄盖官方 PNG，主片为 16:9、1920×1080、58 秒、无人物 Product Hero Film。详细边界见 [`production/approvals.md`](production/approvals.md)。
+
+下一阶段创建 `production/brand.md`、`production/creative.md` 和 `storyboard/storyboard.yaml`。当前目录只是生产骨架，不代表 Animatic、视频生成或渲染能力已经实现。
+
+PNG、JPG 和 PDF 使用 Git LFS。`generations/`、`roughcuts/` 和 `final/` 只保留目录占位，生成媒体与交付大文件不纳入 Git。
