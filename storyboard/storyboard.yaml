@@ -1,0 +1,288 @@
+# 《生爽发生》Storyboard — LEMON REPUBLIC
+# 用途：仅用于本次比赛评审。
+# 事实源：production/approvals.md、production/brand.md、production/creative.md、V1.1 方案。
+# Super 用语以 approvals.md 为准；S05 使用「整果冷榨」，S06 不显示文字。
+# approval.status 初始为 pending，用户复核后才可改为 approved。
+
+approval:
+  status: pending
+  scope: competition-review-only
+  reviewed_by: null
+  note: "用户复核 11 镜结构、时长与 Super 后方可改为 approved。"
+
+meta:
+  project: "LEMON REPUBLIC / 生爽发生"
+  title: "生爽发生"
+  aspect_ratio: "16:9"
+  resolution: "1920x1080"
+  total_duration: 58
+  people: false
+  product_png: "assets/product/cloudy-series/lemon/云雾柠檬470mL.png"
+  logo_dir: "assets/brand/logo"
+
+shots:
+  - id: S01
+    duration: 4
+    purpose: "HOOK：三秒内抓住观众，一颗真实柠檬裂开释放能量。"
+    generation:
+      mode: image_to_video
+    visual: "纯柠檬黄空间，一颗完整柠檬悬浮，表皮突然裂开，皮油、汁液、水滴向镜头爆发。"
+    camera: "极慢推进后骤然爆发，微距商业饮料摄影。"
+    lighting: "明亮高 key 商业布光。"
+    references: []
+    super: null
+    transition:
+      in: hard-cut
+      out: liquid-wipe
+    audio:
+      sfx:
+        - lemon_crack
+        - impact
+    acceptance:
+      - "3 秒内形成视觉冲击。"
+      - "柠檬解剖结构可信，无形变。"
+      - "无乱码文字，无包装出现。"
+    status: draft
+
+  - id: S02
+    duration: 5
+    purpose: "微距建立真实感，用一个字点题「生」。"
+    generation:
+      mode: image_to_video
+    visual: "超级微距：柠檬表皮、油胞、果肉纤维、皮油雾、透明汁液。"
+    camera: "Macro push-in。"
+    lighting: "明亮高 key，通透。"
+    references: []
+    super:
+      text:
+        - "生。"
+    transition:
+      in: liquid-wipe
+      out: match-cut
+    audio:
+      sfx:
+        - peel_oil_spray
+    acceptance:
+      - "微距质感真实，皮油与纤维可信。"
+      - "无乱码文字，无包装出现。"
+    status: draft
+
+  - id: S03
+    duration: 5
+    purpose: "整果呈现「鲜食级好果」，干净通透的高级工业感。"
+    generation:
+      mode: image_to_video
+    visual: "完整柠檬在透明玻璃机械结构中运动，干净通透，不做科幻工厂。"
+    camera: "缓慢跟随，柠檬滚动进入下一画面。"
+    lighting: "明亮高 key。"
+    references: []
+    super:
+      text:
+        - "鲜食级好果"
+    transition:
+      in: match-cut
+      out: match-cut
+    audio:
+      sfx:
+        - liquid_flow
+    acceptance:
+      - "画面干净通透，无科幻工厂感。"
+      - "无乱码文字，无包装出现。"
+    status: draft
+
+  - id: S04
+    duration: 5
+    purpose: "以视觉符号表达「12H 鲜榨」时效。"
+    generation:
+      mode: text_to_video
+    visual: "极简数字空间，12:00→11:59 的符号变化，液体高速穿过透明管道。"
+    camera: "快速穿梭，数字圆弧化为气泡。"
+    lighting: "明亮高 key，极简。"
+    references: []
+    super:
+      text:
+        - "12H 鲜榨"
+    transition:
+      in: match-cut
+      out: match-cut
+    audio:
+      sfx:
+        - liquid_flow
+        - whoosh
+    acceptance:
+      - "数字为视觉符号，不做真实 12 小时倒计时。"
+      - "无乱码文字，无包装出现。"
+    status: draft
+
+  - id: S05
+    duration: 6
+    purpose: "Hero Shot #1：整果冷榨，挤出新鲜汁液。"
+    generation:
+      mode: image_to_video
+    visual: "完整柠檬缓慢受压，果皮变形，皮油飞出，新鲜汁液被挤出。"
+    camera: "极微距超慢动作 push-in。"
+    lighting: "明亮高 key 商业布光。"
+    references: []
+    super:
+      text:
+        - "整果冷榨"
+    transition:
+      in: match-cut
+      out: liquid-wipe
+    audio:
+      sfx:
+        - juice_splash
+        - peel_oil_spray
+    acceptance:
+      - "液体物理真实，柠檬解剖可信。"
+      - "文字为「整果冷榨」，不得使用「整果冷压」。"
+      - "无乱码文字，无包装出现。"
+    status: draft
+
+  - id: S06
+    duration: 5
+    purpose: "冷感建立：低温以画面与声音表达，不打文字。"
+    generation:
+      mode: image_to_video
+    visual: "黄色液体穿过透明玻璃空间，温度骤降，玻璃起雾，薄冰沿边缘形成，液体仍鲜亮。"
+    camera: "缓慢环绕，随冷雾推进。"
+    lighting: "明亮高 key，冷调点缀。"
+    references: []
+    super: null
+    transition:
+      in: liquid-wipe
+      out: match-cut
+    audio:
+      sfx:
+        - cold_hiss
+        - ice_crack
+    acceptance:
+      - "冷感靠结霜、冷气与声音表达，不出现文字。"
+      - "液体保持鲜亮，无脏乱背景。"
+      - "无乱码文字，无包装出现。"
+    status: draft
+
+  - id: S07
+    duration: 6
+    purpose: "Hero Shot #2：情绪高潮，气泡诞生，「生爽冒泡」。"
+    generation:
+      mode: image_to_video
+    visual: "从一个小气泡开始，气泡越来越多，镜头跟随一个气泡高速向上，整个空间进入气泡世界。"
+    camera: "跟随气泡高速上升。"
+    lighting: "明亮高 key，通透。"
+    references: []
+    super:
+      text:
+        - "生爽冒泡"
+    transition:
+      in: match-cut
+      out: liquid-wipe
+    audio:
+      sfx:
+        - bubble_rise
+    acceptance:
+      - "气泡运动自然，不突然形变。"
+      - "情绪达到全片高潮。"
+      - "无乱码文字，无包装出现。"
+    status: draft
+
+  - id: S08
+    duration: 6
+    purpose: "液体建筑：由液体构成的抽象「视觉共和国」，不做人物与城堡。"
+    generation:
+      mode: text_to_video
+    visual: "果汁、水、气泡、柠檬片形成一座抽象透明结构，高级、抽象。"
+    camera: "Orbit / Arc motion。"
+    lighting: "明亮高 key。"
+    references: []
+    super: null
+    transition:
+      in: liquid-wipe
+      out: morph
+    audio:
+      sfx:
+        - liquid_flow
+    acceptance:
+      - "抽象透明，不出现人物。"
+      - "不做 literal 城堡，不使用科幻工厂感。"
+      - "无乱码文字，无包装出现。"
+    status: draft
+
+  - id: S09
+    duration: 5
+    purpose: "产品生成：所有元素向中央聚集，为产品出现预留空间。"
+    generation:
+      mode: first_last_frame
+    visual: "柠檬、液体、气泡、冰高速向画面中央聚集；末帧为产品出现预留准确空间。AI 只生成 Reveal 环境，产品后期合成。"
+    camera: "向心聚合，末帧稳定居中。"
+    lighting: "明亮高 key。"
+    references:
+      product_png: "assets/product/cloudy-series/lemon/云雾柠檬470mL.png"
+    super:
+      text:
+        - "云雾柠檬"
+    transition:
+      in: morph
+      out: hard-cut
+    audio:
+      sfx:
+        - liquid_flow
+        - whoosh
+    acceptance:
+      - "AI 只生成 Reveal 环境，产品由官方 PNG 后期合成。"
+      - "不得让生成模型重绘或生成包装。"
+      - "为产品预留居中稳定空间。"
+    status: draft
+
+  - id: S10
+    duration: 5
+    purpose: "开瓶 / 生爽释放：官方产品素材 + 冷凝气体与气泡。"
+    generation:
+      mode: composite
+    visual: "官方产品素材，开瓶瞬间释放大量冷凝气体与细小气泡，镜头迅速靠近。"
+    camera: "快速靠近开瓶点。"
+    lighting: "明亮高 key。"
+    references:
+      product_png: "assets/product/cloudy-series/lemon/云雾柠檬470mL.png"
+    super: null
+    transition:
+      in: hard-cut
+      out: hard-cut
+    audio:
+      sfx:
+        - bottle_open
+        - cold_hiss
+        - bubble_rise
+    acceptance:
+      - "包装来自官方 PNG，不改瓶型、标签、比例或文字。"
+      - "开瓶声与画面动作严格同步。"
+      - "AI 只做环境与效果，不重绘产品。"
+    status: draft
+
+  - id: S11
+    duration: 6
+    purpose: "Packshot：安静收束，落到品牌记忆点。"
+    generation:
+      mode: composite
+    visual: "产品居中，明亮干净的柠檬黄背景，旁边一颗真实柠檬、少量透明气泡与水珠。"
+    camera: "静止或极缓推进。"
+    lighting: "明亮高 key 商业布光。"
+    references:
+      product_png: "assets/product/cloudy-series/lemon/云雾柠檬470mL.png"
+      logo_dir: "assets/brand/logo"
+    super:
+      text:
+        - "新一代果汁气泡"
+        - "生爽发生"
+      logo: "assets/brand/logo"
+    transition:
+      in: hard-cut
+      out: hard-cut
+    audio:
+      sfx:
+        - bubble_pop
+    acceptance:
+      - "产品与 Logo 使用官方素材，不由生成模型绘制。"
+      - "字幕依次为「新一代果汁气泡 → 生爽发生 → 官方 Logo」。"
+      - "最后一声 pop 与音乐收束同步。"
+    status: draft
