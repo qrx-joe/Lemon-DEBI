@@ -10,36 +10,41 @@
       @font-face { font-family: "PingFang SC"; src: local("PingFang SC"); }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1920px; height: 1080px; overflow: hidden; background: #0a0a0a; }
-      body { font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", "Inter", sans-serif; }
+      body { font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif; }
       #root { position: relative; width: 1920px; height: 1080px; }
       .scene { position: absolute; inset: 0; overflow: hidden; }
-      .scene .kb { position: absolute; inset: 0; will-change: opacity; }
-      .scene video.frame { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .scene .kb { position: absolute; inset: 0; will-change: transform; }
+      .scene video.frame, .scene img.frame { width: 100%; height: 100%; object-fit: cover; display: block; }
       .prod-bg { position: absolute; inset: 0;
         background: radial-gradient(circle at 50% 45%, #fff7cc 0%, #ffe14d 46%, #ffcf1a 100%); }
       .prod-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
       .prod-wrap img.product { height: 82%; object-fit: contain;
         filter: drop-shadow(0 30px 60px rgba(120, 90, 0, 0.35)); }
-      /* Lower-third caption with soft scrim for legibility over any footage */
-      .super { position: absolute; left: 0; right: 0; bottom: 132px;
-        display: flex; flex-direction: column; align-items: center; }
-      .super.center::before { content: ""; position: absolute; left: 50%; top: -40px;
-        transform: translateX(-50%); width: 960px; height: 280px;
-        background: radial-gradient(ellipse at center, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.34) 48%, rgba(0,0,0,0) 74%);
-        pointer-events: none; z-index: -1; }
-      .super.center { bottom: auto; top: 50%; transform: translateY(-50%); }
-      .super .accent { width: 64px; height: 5px; border-radius: 3px;
-        background: linear-gradient(90deg, #ffd21a, #ffb300); margin-bottom: 20px;
-        box-shadow: 0 0 18px rgba(255, 200, 20, 0.6); }
-      .super .txt { font-size: 76px; font-weight: 600; color: #ffffff; letter-spacing: 6px;
-        padding: 18px 56px; border-radius: 14px;
-        background: rgba(20, 20, 20, 0.55);
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); }
-      .super.center .txt { font-size: 92px; font-weight: 700; letter-spacing: 8px;
-        padding: 0 8px; background: transparent; }
-      .logo-wrap { position: absolute; left: 0; right: 0; bottom: 210px; display: flex; justify-content: center; }
-      .logo-wrap img { height: 140px; object-fit: contain;
-        filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.35)); }
+
+      /* HUD caption system — big Chinese lower-left, mono label upper-right */
+      .hud-main { position: absolute; left: 96px; bottom: 96px; display: flex; align-items: flex-end; gap: 20px; }
+      .hud-main .tick { width: 6px; height: 92px; background: #ffd21a; box-shadow: 0 0 20px rgba(255,200,20,.7); }
+      .hud-main .txt { font-size: 104px; font-weight: 500; color: #ffffff; letter-spacing: 4px; line-height: .92;
+        text-shadow: 0 2px 6px rgba(0,0,0,.9), 0 4px 22px rgba(0,0,0,.75), 0 0 70px rgba(0,0,0,.5); }
+      .hud-label { position: absolute; right: 96px; top: 88px;
+        font-family: "JetBrains Mono", "Consolas", monospace; font-size: 26px; letter-spacing: 5px;
+        color: #fff; text-transform: uppercase; display: flex; align-items: center; gap: 14px; }
+      .hud-label .dot { width: 12px; height: 12px; border-radius: 50%; background: #ffd21a; box-shadow: 0 0 14px rgba(255,200,20,.8); }
+      .hud-label .box { border: 1.5px solid rgba(255,255,255,.7); padding: 7px 16px;
+        background: rgba(10,10,10,.42); backdrop-filter: blur(2px); }
+      /* center payoff (packshot) */
+      .payoff { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+        display: flex; justify-content: center; }
+      .payoff .txt { font-size: 96px; font-weight: 600; color: #fff; letter-spacing: 10px;
+        text-shadow: 0 2px 6px rgba(0,0,0,.9), 0 4px 24px rgba(0,0,0,.75), 0 0 80px rgba(0,0,0,.5); }
+      .logo-wrap { position: absolute; left: 0; right: 0; bottom: 200px; display: flex; justify-content: center; }
+      .logo-wrap img { height: 140px; object-fit: contain; filter: drop-shadow(0 4px 16px rgba(0,0,0,.4)); }
+
+      /* transition layer: skewed color-block wipes + flash */
+      #tx { position: absolute; inset: 0; z-index: 90; pointer-events: none; overflow: hidden; }
+      #tx .wipe { position: absolute; inset: -180px -280px; transform: skewX(-11deg); }
+      #tx .wipe.y { background: #ffd21a; } #tx .wipe.w { background: #fff7dc; } #tx .wipe.d { background: #0f0f0d; }
+      #tx #flash { position: absolute; inset: 0; background: #fff; opacity: 0; mix-blend-mode: screen; }
     </style>
   </head>
   <body>
@@ -47,29 +52,30 @@
          data-width="1920" data-height="1080"></div>
     <script>
       const CLIP = 5.041667; // seedance clip length
+      // sup = big Chinese (approved); label = mono English scene descriptor (no new claims)
       const shots = [
-        { id: "S01", start: 0,  dur: 4 },
-        { id: "S02", start: 4,  dur: 5, sup: "生。" },
-        { id: "S03", start: 9,  dur: 5, sup: "鲜食级好果" },
-        { id: "S04", start: 14, dur: 5, sup: "12H 鲜榨" },
-        { id: "S05", start: 19, dur: 6, sup: "整果冷榨" },
-        { id: "S06", start: 25, dur: 5 },
-        { id: "S07", start: 30, dur: 6, sup: "生爽冒泡" },
-        { id: "S08", start: 36, dur: 6 },
-        { id: "S09", start: 42, dur: 5, sup: "云雾柠檬" },
-        { id: "S10", start: 47, dur: 5, type: "product" },
-        { id: "S11", start: 52, dur: 6, type: "packshot" },
+        { id: "S01", start: 0,  dur: 4,  label: "CRACK" },
+        { id: "S02", start: 4,  dur: 5,  sup: "生。",        label: "TEXTURE" },
+        { id: "S03", start: 9,  dur: 5,  sup: "鲜食级好果",  label: "WHOLE FRUIT" },
+        { id: "S04", start: 14, dur: 5,  sup: "12H 鲜榨",    label: "FLOW" },
+        { id: "S05", start: 19, dur: 6,  sup: "整果冷榨",    label: "COLD PRESS" },
+        { id: "S06", start: 25, dur: 5,  label: "CHILL" },
+        { id: "S07", start: 30, dur: 6,  sup: "生爽冒泡",    label: "BUBBLES" },
+        { id: "S08", start: 36, dur: 6,  label: "STRUCTURE" },
+        { id: "S09", start: 42, dur: 5,  sup: "云雾柠檬",    label: "CONVERGE" },
+        { id: "S10", start: 47, dur: 5,  type: "product",  label: "RELEASE" },
+        { id: "S11", start: 52, dur: 6,  type: "packshot" },
       ];
       const root = document.getElementById("root");
-      const OVERLAP = 0.5;
+
       for (const s of shots) {
-        const isLast = s.id === "S11";
+        // hard cuts: video carries its own timing, no crossfade overlap (the wipe covers the cut)
         const clip = document.createElement("div");
         clip.className = "scene clip";
         clip.id = s.id;
         clip.setAttribute("data-start", String(s.start));
-        clip.setAttribute("data-duration", String(isLast ? s.dur : s.dur + OVERLAP));
-        clip.setAttribute("data-track-index", String(s.type ? 1 : (shots.indexOf(s) % 2) + 1));
+        clip.setAttribute("data-duration", String(s.dur));
+        clip.setAttribute("data-track-index", "1");
 
         if (s.type) {
           clip.innerHTML =
@@ -77,63 +83,55 @@
             '<div class="prod-bg"></div>' +
             '<div class="prod-wrap"><img class="product" src="assets/product/product.png" alt=""></div>' +
             "</div>";
-        } else if (s.still) {
-          // no motion clip yet (out of credits) — still keyframe with Ken Burns
-          const img = document.createElement("img");
-          img.className = "frame";
-          img.id = "img-" + s.id;
-          img.src = "assets/keyframes/" + s.id + ".png";
-          const kb = document.createElement("div");
-          kb.className = "kb";
-          kb.id = "kb-" + s.id;
-          kb.appendChild(img);
-          clip.appendChild(kb);
         } else {
-          // video carries its OWN timing so HyperFrames seeks its playback to the slot.
-          // playback-rate = clip length / slot length so 5.04s clip fills the slot.
-          const slot = s.dur + OVERLAP;
-          const rate = (CLIP / slot).toFixed(4);
+          const rate = (CLIP / s.dur).toFixed(4);
           const vid = document.createElement("video");
-          vid.className = "frame";
-          vid.id = "vid-" + s.id;
+          vid.className = "frame"; vid.id = "vid-" + s.id;
           vid.src = "assets/clips/" + s.id + ".mp4";
-          vid.muted = true;
-          vid.setAttribute("playsinline", "");
+          vid.muted = true; vid.setAttribute("playsinline", "");
           vid.setAttribute("data-start", String(s.start));
-          vid.setAttribute("data-duration", String(slot));
+          vid.setAttribute("data-duration", String(s.dur));
           vid.setAttribute("data-playback-rate", rate);
           const kb = document.createElement("div");
-          kb.className = "kb";
-          kb.id = "kb-" + s.id;
+          kb.className = "kb"; kb.id = "kb-" + s.id;
           kb.appendChild(vid);
           clip.appendChild(kb);
         }
         root.appendChild(clip);
 
+        // HUD big Chinese (lower-left)
         if (s.sup) {
-          const sup = document.createElement("div");
-          sup.className = "super clip";
-          sup.id = "sup-" + s.id;
-          sup.setAttribute("data-start", String(s.start + 0.5));
-          sup.setAttribute("data-duration", String(s.dur - 0.8));
-          sup.setAttribute("data-track-index", "6");
-          sup.innerHTML = '<div class="accent"></div><div class="txt" id="txt-' + s.id + '">' + s.sup + "</div>";
-          root.appendChild(sup);
+          const h = document.createElement("div");
+          h.className = "hud-main clip"; h.id = "hud-" + s.id;
+          h.setAttribute("data-start", String(s.start + 0.4));
+          h.setAttribute("data-duration", String(s.dur - 0.6));
+          h.setAttribute("data-track-index", "6");
+          h.innerHTML = '<div class="tick" id="tick-' + s.id + '"></div><div class="txt" id="txt-' + s.id + '">' + s.sup + "</div>";
+          root.appendChild(h);
+        }
+        // HUD mono label (upper-right)
+        if (s.label) {
+          const l = document.createElement("div");
+          l.className = "hud-label clip"; l.id = "lab-" + s.id;
+          l.setAttribute("data-start", String(s.start + 0.25));
+          l.setAttribute("data-duration", String(s.dur - 0.45));
+          l.setAttribute("data-track-index", "6");
+          l.innerHTML = '<span class="dot"></span><span class="box" id="labtxt-' + s.id + '">' + s.label + "</span>";
+          root.appendChild(l);
         }
       }
-
-      // S11 packshot supers + logo
+      // S11 packshot payoff supers (center) + logo
       const packSupers = [
         { t: 52.4, d: 2.0, txt: "新一代果汁气泡" },
         { t: 54.4, d: 2.0, txt: "生爽发生" },
       ];
       packSupers.forEach((p, i) => {
         const el = document.createElement("div");
-        el.className = "super center clip";
+        el.className = "payoff clip"; el.id = "pay-" + i;
         el.setAttribute("data-start", String(p.t));
         el.setAttribute("data-duration", String(p.d));
         el.setAttribute("data-track-index", "6");
-        el.innerHTML = '<div class="txt" id="packtxt-' + i + '">' + p.txt + "</div>";
+        el.innerHTML = '<div class="txt" id="paytxt-' + i + '">' + p.txt + "</div>";
         root.appendChild(el);
       });
       const logoClip = document.createElement("div");
@@ -144,36 +142,66 @@
       logoClip.innerHTML = '<img id="logo-img" src="assets/product/logo.png" alt="">';
       root.appendChild(logoClip);
 
+      // transition layer: wipes + flash (covers each hard cut)
+      const tx = document.createElement("div");
+      tx.id = "tx"; tx.setAttribute("data-track-index", "9");
+      tx.setAttribute("data-layout-allow-overflow", ""); tx.setAttribute("data-layout-allow-occlusion", "");
+      tx.innerHTML =
+        '<div class="wipe y" id="wipe-y"></div>' +
+        '<div class="wipe w" id="wipe-w"></div>' +
+        '<div class="wipe d" id="wipe-d"></div>' +
+        '<div id="flash"></div>';
+      root.appendChild(tx);
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
+      gsap.set("#tx .wipe", { xPercent: 130 });
 
+      // one diagonal color-block wipe per cut, centered on the cut time
+      const wipe = (sel, t, d) => {
+        tl.fromTo(sel, { xPercent: 130 }, { xPercent: -130, duration: d,
+          ease: "power4.inOut", immediateRender: false }, t - d / 2);
+      };
+      const cuts = [
+        { t: 4,  s: "#wipe-y", d: 0.34 }, { t: 9,  s: "#wipe-w", d: 0.36 },
+        { t: 14, s: "#wipe-y", d: 0.40 }, { t: 19, s: "#wipe-w", d: 0.34 },
+        { t: 25, s: "#wipe-y", d: 0.34 }, { t: 30, s: "#wipe-d", d: 0.32 },
+        { t: 36, s: "#wipe-y", d: 0.42 }, { t: 42, s: "#wipe-w", d: 0.40 },
+        { t: 47, s: "#wipe-y", d: 0.38 }, { t: 52, s: "#wipe-w", d: 0.40 },
+      ];
+      cuts.forEach((c) => wipe(c.s, c.t, c.d));
+      // subtle flash on the punchier cuts
+      [30, 47, 52].forEach((t) => {
+        tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.42, duration: 0.06,
+          yoyo: true, repeat: 1, ease: "power2.out" }, t - 0.03);
+      });
+
+      // per-shot motion + HUD
       shots.forEach((s) => {
-        const kb = "#kb-" + s.id;
-        const isLast = s.id === "S11";
-        tl.fromTo(kb, { opacity: 0 }, { opacity: 1, duration: OVERLAP, ease: "power1.inOut" }, s.start);
-        if (!isLast) {
-          tl.to(kb, { opacity: 0, duration: OVERLAP, ease: "power1.inOut" }, s.start + s.dur);
-        }
         if (s.type) {
-          const prod = kb + " .product";
-          tl.fromTo(prod, { scale: 1.0, y: 0 }, { scale: 1.05, y: -12, duration: s.dur + (isLast ? 0 : OVERLAP), ease: "sine.inOut" }, s.start);
-        }
-        if (s.still) {
-          const img = "#img-" + s.id;
-          tl.fromTo(img, { scale: 1.0 }, { scale: 1.12, duration: s.dur + OVERLAP, ease: "none" }, s.start);
+          tl.fromTo("#kb-" + s.id + " .product", { scale: 1.0, y: 0 },
+            { scale: 1.05, y: -12, duration: s.dur, ease: "sine.inOut" }, s.start);
         }
         if (s.sup) {
-          const txt = "#txt-" + s.id;
-          tl.fromTo(txt, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, s.start + 0.5);
-          tl.to(txt, { opacity: 0, duration: 0.4, ease: "power1.in" }, s.start + s.dur - 0.4);
+          const txt = "#txt-" + s.id, tick = "#tick-" + s.id;
+          tl.fromTo(tick, { scaleY: 0, transformOrigin: "bottom" },
+            { scaleY: 1, duration: 0.34, ease: "power3.out" }, s.start + 0.4);
+          tl.fromTo(txt, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.42, ease: "power2.out" }, s.start + 0.46);
+          tl.to([txt, tick], { opacity: 0, duration: 0.3, ease: "power1.in" }, s.start + s.dur - 0.5);
+        }
+        if (s.label) {
+          const lab = "#lab-" + s.id;
+          tl.fromTo(lab, { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.32, ease: "power2.out" }, s.start + 0.25);
+          tl.to(lab, { opacity: 0, duration: 0.26, ease: "power1.in" }, s.start + s.dur - 0.4);
         }
       });
 
+      // packshot payoff + logo
       [0, 1].forEach((i) => {
         const p = [{ t: 52.4, d: 2.0 }, { t: 54.4, d: 2.0 }][i];
-        const txt = "#packtxt-" + i;
-        tl.fromTo(txt, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "power2.out" }, p.t);
-        tl.to(txt, { opacity: 0, duration: 0.35, ease: "power1.in" }, p.t + p.d - 0.35);
+        const txt = "#paytxt-" + i;
+        tl.fromTo(txt, { opacity: 0, scale: 0.92 },
+          { opacity: 1, scale: 1, duration: 0.5, ease: "power2.out" }, p.t);
+        tl.to(txt, { opacity: 0, duration: 0.32, ease: "power1.in" }, p.t + p.d - 0.32);
       });
       tl.fromTo("#logo-img", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 56.2);
 
