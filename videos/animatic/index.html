@@ -59,23 +59,27 @@
         { id: "S03", start: 9,  dur: 5,  sup: "鲜食级好果",  label: "WHOLE FRUIT" },
         { id: "S04", start: 14, dur: 5,  sup: "12H 鲜榨",    label: "FLOW" },
         { id: "S05", start: 19, dur: 6,  sup: "整果冷榨",    label: "COLD PRESS" },
-        { id: "S06", start: 25, dur: 5,  label: "CHILL" },
-        { id: "S07", start: 30, dur: 6,  sup: "生爽冒泡",    label: "BUBBLES" },
-        { id: "S08", start: 36, dur: 6,  label: "STRUCTURE" },
-        { id: "S09", start: 42, dur: 5,  sup: "云雾柠檬",    label: "CONVERGE" },
+        { id: "S06", start: 25, dur: 5,  label: "CHILL", track: 1 },
+        { id: "S07", start: 30, dur: 6,  sup: "生爽冒泡",    label: "BUBBLES", flow: true, track: 2 },
+        { id: "S08", start: 36, dur: 6,  label: "STRUCTURE", flow: true, track: 3 },
+        { id: "S09", start: 42, dur: 5,  sup: "云雾柠檬",    label: "CONVERGE", flow: true, track: 4 },
         { id: "S10", start: 47, dur: 5,  type: "product",  label: "RELEASE" },
         { id: "S11", start: 52, dur: 6,  type: "packshot" },
       ];
       const root = document.getElementById("root");
 
+      const XF = 0.7; // liquid dissolve overlap for flow shots
       for (const s of shots) {
-        // hard cuts: video carries its own timing, no crossfade overlap (the wipe covers the cut)
+        // flow shots start early and extend so they overlap the previous shot (crossfade);
+        // others are hard cuts covered by a wipe.
+        const startAdj = s.flow ? s.start - XF : s.start;
+        const durAdj = s.flow ? s.dur + XF : s.dur;
         const clip = document.createElement("div");
         clip.className = "scene clip";
         clip.id = s.id;
-        clip.setAttribute("data-start", String(s.start));
-        clip.setAttribute("data-duration", String(s.dur));
-        clip.setAttribute("data-track-index", "1");
+        clip.setAttribute("data-start", String(startAdj));
+        clip.setAttribute("data-duration", String(durAdj));
+        clip.setAttribute("data-track-index", String(s.track || 1));
 
         if (s.type) {
           clip.innerHTML =
@@ -84,13 +88,13 @@
             '<div class="prod-wrap"><img class="product" src="assets/product/product.png" alt=""></div>' +
             "</div>";
         } else {
-          const rate = (CLIP / s.dur).toFixed(4);
+          const rate = (CLIP / durAdj).toFixed(4);
           const vid = document.createElement("video");
           vid.className = "frame"; vid.id = "vid-" + s.id;
           vid.src = "assets/clips/" + s.id + ".mp4";
           vid.muted = true; vid.setAttribute("playsinline", "");
-          vid.setAttribute("data-start", String(s.start));
-          vid.setAttribute("data-duration", String(s.dur));
+          vid.setAttribute("data-start", String(startAdj));
+          vid.setAttribute("data-duration", String(durAdj));
           vid.setAttribute("data-playback-rate", rate);
           const kb = document.createElement("div");
           kb.className = "kb"; kb.id = "kb-" + s.id;
@@ -161,18 +165,26 @@
         tl.fromTo(sel, { xPercent: 130 }, { xPercent: -130, duration: d,
           ease: "power4.inOut", immediateRender: false }, t - d / 2);
       };
+      // color-block wipes only at impact cuts; 30/36/42 are liquid dissolves instead
       const cuts = [
         { t: 4,  s: "#wipe-y", d: 0.34 }, { t: 9,  s: "#wipe-w", d: 0.36 },
         { t: 14, s: "#wipe-y", d: 0.40 }, { t: 19, s: "#wipe-w", d: 0.34 },
-        { t: 25, s: "#wipe-y", d: 0.34 }, { t: 30, s: "#wipe-w", d: 0.30 },
-        { t: 36, s: "#wipe-y", d: 0.42 }, { t: 42, s: "#wipe-w", d: 0.40 },
+        { t: 25, s: "#wipe-y", d: 0.34 },
         { t: 47, s: "#wipe-y", d: 0.38 }, { t: 52, s: "#wipe-w", d: 0.40 },
       ];
       cuts.forEach((c) => wipe(c.s, c.t, c.d));
-      // subtle flash on the punchier cuts
-      [30, 47, 52].forEach((t) => {
+      // subtle flash only on the product-reveal impact cuts
+      [47, 52].forEach((t) => {
         tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.42, duration: 0.06,
           yoyo: true, repeat: 1, ease: "power2.out" }, t - 0.03);
+      });
+
+      // liquid dissolve for flow shots: fade in over the overlap while easing scale down
+      shots.forEach((s) => {
+        if (!s.flow) return;
+        const kb = "#kb-" + s.id;
+        tl.fromTo(kb, { opacity: 0 }, { opacity: 1, duration: XF, ease: "power1.inOut" }, s.start - XF);
+        tl.fromTo(kb, { scale: 1.08 }, { scale: 1.0, duration: XF + 0.6, ease: "sine.out" }, s.start - XF);
       });
 
       // per-shot motion + HUD
